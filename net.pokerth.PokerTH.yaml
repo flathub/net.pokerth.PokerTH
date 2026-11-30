@@ -74,8 +74,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/pokerth/pokerth.git
-        tag: v2.1.11
-        commit: ba57b8dcdc3d89010cfda3a1c1359038c4dd2424
+        tag: v2.1.12
+        commit: 99e25e3d99013272fca724f4979cb5f8b081abf6
         x-checker-data:
           type: git
           tag-pattern: ^(v[\d.]+)$
