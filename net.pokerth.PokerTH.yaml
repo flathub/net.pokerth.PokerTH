@@ -2,7 +2,7 @@ app-id: net.pokerth.PokerTH
 runtime: org.kde.Platform
 runtime-version: '6.11'
 sdk: org.kde.Sdk
-command: pokerth_client
+command: pokerth_qml-client
 finish-args:
   - --share=network
   - --share=ipc
@@ -90,16 +90,15 @@ modules:
       # installed"). Force the Image/QtSvg raster fallback for the Flatpak build.
       - sed -i '/set(SVGICON_VARIANT/s/SvgIconVector/SvgIconImage/' src/gui/qt6-qml/CMakeLists.txt
       - cmake -B _build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/app -DCMAKE_POLICY_DEFAULT_CMP0144=NEW -DBOOST_ROOT=/app
-      - cmake --build _build --target pokerth_client pokerth_qml-client pokerth_lib pokerth_db pokerth_protocol zlib_compress -j$FLATPAK_BUILDER_N_JOBS
-      - cmake --install _build --component pokerth_client
+      - cmake --build _build --target pokerth_qml-client pokerth_lib pokerth_db pokerth_protocol zlib_compress -j$FLATPAK_BUILDER_N_JOBS
+      # only the QML client (it offers a modern and a classic layout); its
+      # install rules (binary, data/, desktop file, icon) have no COMPONENT
       - cmake --install _build --component Unspecified
     post-install:
       - install -Dm644 pokerth.png /app/share/icons/hicolor/256x256/apps/net.pokerth.PokerTH.png
-      - mv /app/share/applications/pokerth.desktop /app/share/applications/net.pokerth.PokerTH.desktop
-      - sed -i 's/^Exec=.*$/Exec=pokerth_client/' /app/share/applications/net.pokerth.PokerTH.desktop
+      - mv /app/share/applications/pokerth_qml.desktop /app/share/applications/net.pokerth.PokerTH.desktop
+      - sed -i 's/^Exec=.*$/Exec=pokerth_qml-client/' /app/share/applications/net.pokerth.PokerTH.desktop
+      - sed -i 's/^Name=.*$/Name=PokerTH/' /app/share/applications/net.pokerth.PokerTH.desktop
       - sed -i 's/^Icon=pokerth$/Icon=net.pokerth.PokerTH/' /app/share/applications/net.pokerth.PokerTH.desktop
-      - mv /app/share/applications/pokerth_qml.desktop /app/share/applications/net.pokerth.PokerTH.Qml.desktop
-      - sed -i 's/^Exec=.*$/Exec=pokerth_qml-client/' /app/share/applications/net.pokerth.PokerTH.Qml.desktop
-      - sed -i 's/^Icon=pokerth$/Icon=net.pokerth.PokerTH/' /app/share/applications/net.pokerth.PokerTH.Qml.desktop
       - cp /app/share/fonts/type1/gsfonts/n019003l.pfb /app/share/pokerth/data/fonts/n019003l.pfb
       - install -Dm644 pokerth.appdata.xml /app/share/metainfo/net.pokerth.PokerTH.metainfo.xml
